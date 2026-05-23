@@ -27,9 +27,10 @@ SECTIONS
         __bss_end = .;
     }
 
-    .idt :
+    .idt 0xF000 :
     {
-        __idt_start__ =  0xF000;
-         
+        __idt_start__ = .;
+        . = . + 2048;
+        __idt_end__ = .;
     }
 }
